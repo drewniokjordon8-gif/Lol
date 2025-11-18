@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weihnachtlicher Prank</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to bottom, #8ed1fc, #ffffff); /* heller Himmel + Schnee */
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        color: #ff0000;
+        text-shadow: 2px 2px 5px white;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 10vw; /* passt sich der Bildschirmbreite an */
+        animation: shake 1s infinite;
+        margin: 0 10px;
+    }
+
+    @keyframes shake {
+        0% { transform: rotate(0deg); }
+        25% { transform: rotate(3deg); }
+        50% { transform: rotate(-3deg); }
+        75% { transform: rotate(3deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    /* Schnee-Effekt */
+    .snowflake {
+        position: absolute;
+        top: -10px;
+        color: white;
+        font-size: 1em;
+        user-select: none;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) translateX(0); }
+        100% { transform: translateY(110vh) translateX(20px); }
+    }
+</style>
+</head>
+<body>
+<h1>Just a prank Lol 🎄</h1>
+
+<!-- Schneeflocken -->
+<script>
+    const snowCount = 30;
+    for(let i=0; i<snowCount; i++){
+        const snow = document.createElement('div');
+        snow.classList.add('snowflake');
+        snow.style.left = Math.random() * 100 + 'vw';
+        snow.style.animationDuration = (3 + Math.random()*5) + 's';
+        snow.style.fontSize = (10 + Math.random()*20) + 'px';
+        snow.innerText = '❄';
+        document.body.appendChild(snow);
+    }
+</script>
+</body>
+</html>
